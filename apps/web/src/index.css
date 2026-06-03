@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "DM Sans", sans-serif;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 89% 48%;
+    --radius: 0.5rem;
+    
+    --aviation-navy-deep: 217 91% 8%;
+    --aviation-navy: 217 71% 12%;
+    --aviation-navy-light: 217 51% 18%;
+    --aviation-cyan: 199 89% 48%;
+    --aviation-cyan-bright: 191 100% 50%;
+    --aviation-amber: 38 92% 50%;
+    --aviation-red: 0 84% 60%;
+    --aviation-green: 142 71% 45%;
+
+    /* Terrain Colors */
+    --terrain-plains: 34 44% 85%;
+    --terrain-mountains: 28 35% 45%;
+    --terrain-vegetation: 120 25% 65%;
+    --water-ocean: 210 60% 30%;
+    --water-sea: 205 55% 45%;
+    --water-river: 200 70% 65%;
+    
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  
+  .dark {
+    --background: 217 91% 8%;
+    --foreground: 210 40% 98%;
+    --card: 217 71% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217 71% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 217 91% 8%;
+    --secondary: 217 51% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 51% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 51% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 51% 18%;
+    --input: 217 51% 18%;
+    --ring: 199 89% 48%;
+
+    /* Dark Terrain Colors */
+    --terrain-plains: 34 20% 25%;
+    --terrain-mountains: 28 25% 15%;
+    --terrain-vegetation: 120 15% 20%;
+    --water-ocean: 210 50% 10%;
+    --water-sea: 205 45% 15%;
+    --water-river: 200 50% 25%;
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer components {
+  .aviation-data {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  
+  .map-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  
+  .flight-marker {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    z-index: 10;
+  }
+  
+  .data-panel {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--card) / 0.95);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  .aviation-glow {
+    box-shadow: 0 0 20px hsl(var(--aviation-cyan) / 0.3);
+  }
+  
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
